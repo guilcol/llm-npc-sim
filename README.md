@@ -48,6 +48,7 @@ npm run dev:server:openai      # or :anthropic, :gemini
 - [OVERVIEW.md](OVERVIEW.md): the project on one page
 - [REQUIREMENTS.md](REQUIREMENTS.md): functional requirements
 - [EDGE_CASES.md](EDGE_CASES.md): open design questions
+- [ACTIVE_RAGDOLL.md](ACTIVE_RAGDOLL.md): research on physics-driven NPC movement
 
 ## License
 
