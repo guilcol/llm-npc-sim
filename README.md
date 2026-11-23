@@ -2,8 +2,6 @@
 
 A browser-based 3D sandbox where you talk to LLM-driven NPCs and ask them to do things. The LLM decides what an NPC tries. The world decides what happens.
 
-**Status:** design stage. No code yet.
-
 ## Idea
 
 - **Agnostic tools.** NPCs act only through generic verbs (move, grab, apply force, ingest, ...). There are no object-specific tools.
@@ -27,10 +25,29 @@ A browser-based 3D sandbox where you talk to LLM-driven NPCs and ask them to do 
 - Runs in the browser, 3D low-poly
 - Bring your own LLM API key, stored locally. No backend.
 
+## Development
+
+Put keys and models in `.env`, one pair per provider:
+
+```
+OPENAI_API_KEY=...
+OPENAI_MODEL=...
+```
+
+Run the frontend and the LLM dev server, picking a provider:
+
+```
+npm run dev
+npm run dev:server:openai      # or :anthropic, :gemini
+```
+
+`npm run dev:server` uses `PROVIDER` from `.env`.
+
 ## Docs
 
 - [OVERVIEW.md](OVERVIEW.md): the project on one page
 - [REQUIREMENTS.md](REQUIREMENTS.md): functional requirements
+- [EDGE_CASES.md](EDGE_CASES.md): open design questions
 
 ## License
 

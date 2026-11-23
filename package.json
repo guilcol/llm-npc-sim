@@ -4,7 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:server": "node --watch server/main.ts",
+    "dev:server": "node --env-file-if-exists=.env --watch server/main.ts",
+    "dev:server:openai": "npm run dev:server -- openai",
+    "dev:server:anthropic": "npm run dev:server -- anthropic",
+    "dev:server:gemini": "npm run dev:server -- gemini",
     "build": "vite build",
     "preview": "vite preview"
   },

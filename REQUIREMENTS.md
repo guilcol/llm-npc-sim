@@ -56,8 +56,8 @@ Draft. Priority: **M** = first milestone, **L** = later.
 | PE2 | An NPC perceives only what its senses allow. Hidden parameters (e.g. internal spoilage) need a cue (smell, look) or experience. | M |
 | PE3 | An NPC perceives its own status (pain, hunger, sickness) as sensation. | M |
 | PE4 | The view is capped by salience so prompt size stays bounded. | M |
-| PE6 | Perception reports raw state (positions, parameters), not computed deltas or interpretations. Before and after values come from the prompt history. | M |
 | PE5 | Player references ("that", "him", "over there") resolve to entities using gaze, pointing, and proximity. | M |
+| PE6 | Perception reports raw state (positions, parameters), not computed deltas or interpretations. Before and after values come from the prompt history. | M |
 
 ## NPC cognition
 
