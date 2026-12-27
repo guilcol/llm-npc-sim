@@ -2,7 +2,7 @@ import * as THREE from 'three'
 
 type Vec3 = [number, number, number]
 
-type Part = {
+export type Part = {
   name: string
   parent: string | null
   joint: Vec3 // pivot position, relative to the parent's pivot
@@ -19,7 +19,7 @@ const COLORS = {
 }
 
 // Standing pose, facing +z, feet at y = 0, about 1.8m tall.
-const PARTS: Part[] = [
+export const PARTS: Part[] = [
   { name: 'belly', parent: null, joint: [0, 0.95, 0], size: [0.35, 0.29, 0.2], offset: [0, 0.075, 0], color: 'shirt' },
   { name: 'chest', parent: 'belly', joint: [0, 0.22, 0], size: [0.4, 0.3, 0.22], offset: [0, 0.15, 0], color: 'shirt' },
   { name: 'neck', parent: 'chest', joint: [0, 0.3, 0], size: [0.1, 0.1, 0.1], offset: [0, 0.05, 0], color: 'skin' },
@@ -41,31 +41,24 @@ function side(s: string, sign: number): Part[] {
   ]
 }
 
-export type Body = {
-  root: THREE.Group
-  joints: Record<string, THREE.Group> // rotate these to pose the body
+const materials = Object.fromEntries(
+  Object.entries(COLORS).map(([k, color]) => [k, new THREE.MeshStandardMaterial({ color })]),
+)
+
+export type PartLayout = { part: Part; pivot: THREE.Vector3; center: THREE.Vector3 }
+
+// World-space pivot and box center of every part in the standing pose.
+export function restLayout(): PartLayout[] {
+  const pivots: Record<string, THREE.Vector3> = {}
+  return PARTS.map((part) => {
+    const pivot = new THREE.Vector3(...part.joint)
+    if (part.parent) pivot.add(pivots[part.parent])
+    pivots[part.name] = pivot
+    const center = pivot.clone().add(new THREE.Vector3(...part.offset))
+    return { part, pivot, center }
+  })
 }
 
-export function createBody(): Body {
-  const root = new THREE.Group()
-  const joints: Record<string, THREE.Group> = {}
-  const materials = Object.fromEntries(
-    Object.entries(COLORS).map(([k, color]) => [k, new THREE.MeshStandardMaterial({ color })]),
-  )
-
-  for (const part of PARTS) {
-    const joint = new THREE.Group()
-    joint.name = part.name
-    joint.position.set(...part.joint)
-
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(...part.size), materials[part.color])
-    mesh.position.set(...part.offset)
-    joint.add(mesh)
-
-    const parent = part.parent ? joints[part.parent] : root
-    parent.add(joint)
-    joints[part.name] = joint
-  }
-
-  return { root, joints }
+export function createPartMesh(part: Part) {
+  return new THREE.Mesh(new THREE.BoxGeometry(...part.size), materials[part.color])
 }

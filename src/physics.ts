@@ -1,6 +1,6 @@
 import RAPIER from '@dimforge/rapier3d-compat'
 
-export const STEP = 1 / 60
+export const STEP = 1 / 120
 
 export async function createPhysics() {
   await RAPIER.init()

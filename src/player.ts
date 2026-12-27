@@ -13,7 +13,7 @@ const GRAVITY = 9.81
 
 // First-person player: kinematic capsule driven by Rapier's character controller.
 export class Player {
-  private body: RAPIER.RigidBody
+  readonly body: RAPIER.RigidBody
   private collider: RAPIER.Collider
   private controller: RAPIER.KinematicCharacterController
   private controls: PointerLockControls
